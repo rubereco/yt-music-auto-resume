@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>YT Music Auto-Resume</title>
+<link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <section class="card primary">
+    <button id="toggle" type="button" class="big-toggle" aria-label="Toggle auto-resume">
+      <span class="track"><span class="knob"></span></span>
+      <span class="text">
+        <span class="title" id="stateTitle">Loading…</span>
+        <span class="sub" id="stateSub">Reading state</span>
+      </span>
+    </button>
+  </section>
+
+  <section class="card">
+    <div class="section-title">Need to actually pause?</div>
+    <div class="row btns">
+      <button class="dur-btn" data-min="5">5 min</button>
+      <button class="dur-btn" data-min="10">10 min</button>
+      <button class="dur-btn" data-min="30">30 min</button>
+      <button class="dur-btn" data-min="60">1 h</button>
+      <button class="dur-btn cancel" id="cancelPause">Resume now</button>
+    </div>
+  </section>
+
+  <footer>
+    <span class="kbd">Ctrl+Shift+Y</span> toggle
+    <span class="sep">·</span>
+    <span class="kbd">Alt+Shift+Y</span> pause 10m
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

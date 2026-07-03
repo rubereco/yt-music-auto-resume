@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "YT Music Auto-Resume",
+  "short_name": "YT Auto-Resume",
+  "version": "1.0.0",
+  "description": "Auto-resumes YouTube Music when it pauses itself (sleep timer, idle pause, background tab throttling, etc.). Fully local, no network calls.",
+  "icons": {
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png"
+  },
+  "action": {
+    "default_title": "YT Music Auto-Resume",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "48": "icons/icon-48.png",
+      "96": "icons/icon-96.png"
+    }
+  },
+  "background": {
+    "scripts": ["background.js"],
+    "service_worker": "background.js",
+    "persistent": false
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://music.youtube.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "toggle-auto-resume": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Y"
+      },
+      "description": "Toggle auto-resume on/off"
+    },
+    "really-pause": {
+      "suggested_key": {
+        "default": "Alt+Shift+Y"
+      },
+      "description": "Pause for 10 minutes (override auto-resume)"
+    }
+  },
+  "permissions": ["storage", "alarms"],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "yt-music-auto-resume@local.local",
+      "strict_min_version": "121.0"
+    }
+  }
+}
